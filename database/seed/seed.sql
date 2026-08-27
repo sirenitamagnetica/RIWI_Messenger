@@ -1,6 +1,7 @@
+-- Password de demo para ambos usuarios: "Riwi123!" (documentado en README.md).
 INSERT INTO rw_users (rw_user_id, rw_email, rw_password_hash, rw_full_name, rw_role) VALUES
-('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11', 'andrea@riwi.io', '$argon2id$v=19$m=65536,t=3,p=4$c29tZXNhbHQ$RkJ4Z0pEOWl6TzN6eFBDU0pGZzF4UT09', 'Andrea Lizcano', 'ADMIN'),
-('b0eebc99-9c0b-4ef8-bb6d-6bb9bd380a22', 'juan@riwi.io', '$argon2id$v=19$m=65536,t=3,p=4$c29tZXNhbHQ$RkJ4Z0pEOWl6TzN6eFBDU0pGZzF4UT09', 'Juan Perez', 'MEMBER')
+('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11', 'andrea@riwi.io', '$argon2id$v=19$m=65536,t=3,p=4$qglKvAOISknbZahwZ9VKVg$kVla0CbfMqlD9ETYvhkhZEw95PRLgHWO8JzMpDo1OOE', 'Andrea Lizcano', 'ADMIN'),
+('b0eebc99-9c0b-4ef8-bb6d-6bb9bd380a22', 'juan@riwi.io', '$argon2id$v=19$m=65536,t=3,p=4$vHj0T7dsLLaBaTFYt3dNww$Ln6x8R5q2tk9p18FjvxHHGm0v67Fvu3AzOueff2GZ5g', 'Juan Perez', 'MEMBER')
 ON CONFLICT (rw_user_id) DO NOTHING;
 
 INSERT INTO rw_channels (rw_channel_id, rw_name, rw_is_private) VALUES

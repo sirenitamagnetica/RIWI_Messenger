@@ -1,6 +1,6 @@
--- Índice Full-Text Search para búsqueda rápida en mensajes
-CREATE INDEX IF NOT EXISTS idx_rw_messages_fts 
-ON rw_messages USING gin(to_tsvector('spanish', rw_content));
+-- El índice FTS (idx_rw_messages_fts) se crea en la migración 005, junto con la
+-- columna rw_search_vector de la que depende (mantenida por trigger, ver
+-- database/triggers/001_search_vector.sql).
 
 -- Índice HNSW para búsqueda por similitud de vectores
 CREATE INDEX IF NOT EXISTS idx_rw_messages_embedding 

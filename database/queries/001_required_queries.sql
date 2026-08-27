@@ -17,7 +17,7 @@ SELECT
     m.rw_created_at
 FROM rw_messages m
 WHERE m.rw_deleted_at IS NULL
-  AND to_tsvector('spanish', m.rw_content) @@ plainto_tsquery('spanish', :search_term)
+  AND m.rw_search_vector @@ plainto_tsquery('spanish', :search_term)
 ORDER BY m.rw_created_at DESC;
 
 -- Consulta 3: Recuperación Contexto RAG con pgvector
