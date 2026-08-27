@@ -1,0 +1,251 @@
+<title>RIWI Messenger ERD</title>
+<style>
+  :root {
+    --space-cadet: #181e4b;
+    --slate-blue: #6b5cff;
+    --seasalt: #f9fafc;
+    --mint: #5acca4;
+    --tomato: #fe654f;
+    --ink: #181e4b;
+    --paper: #ffffff;
+    --line: #e3e6f0;
+    --text: #24284f;
+    --text-dim: #5b5f82;
+    --code-bg: #f2f1ff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #14162e;
+      --seasalt: #1b1e3d;
+      --line: #2c2f57;
+      --text: #e7e8f7;
+      --text-dim: #a4a8d1;
+      --code-bg: #23264a;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #14162e;
+    --seasalt: #1b1e3d;
+    --line: #2c2f57;
+    --text: #e7e8f7;
+    --text-dim: #a4a8d1;
+    --code-bg: #23264a;
+  }
+
+  body {
+    background: var(--seasalt);
+    color: var(--text);
+    font-family: "Ubuntu", system-ui, sans-serif;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 5rem;
+    line-height: 1.55;
+  }
+  .eyebrow {
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--slate-blue);
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+  }
+  h1 {
+    font-size: clamp(1.8rem, 4vw, 2.4rem);
+    color: var(--space-cadet);
+    margin: 0 0 0.3rem;
+    text-wrap: balance;
+    font-weight: 700;
+  }
+  :root[data-theme="dark"] h1, @media (prefers-color-scheme: dark) { }
+  .subtitle {
+    color: var(--text-dim);
+    font-size: 1.05rem;
+    margin-bottom: 2.2rem;
+  }
+  h2 {
+    color: var(--space-cadet);
+    font-size: 1.3rem;
+    margin: 2.6rem 0 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--line);
+  }
+  :root[data-theme="dark"] h2 { color: #b9bdff; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) h2 { color: #b9bdff; }
+  }
+  .card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 1.4rem;
+  }
+  .diagram-wrap {
+    overflow-x: auto;
+  }
+  pre.mermaid {
+    background: transparent;
+    margin: 0;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+  }
+  th, td {
+    text-align: left;
+    padding: 0.55rem 0.7rem;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+  th {
+    color: var(--text-dim);
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-weight: 700;
+  }
+  .table-wrap { overflow-x: auto; }
+  code, .mono {
+    font-family: ui-monospace, "SF Mono", Consolas, monospace;
+    background: var(--code-bg);
+    padding: 0.1rem 0.35rem;
+    border-radius: 5px;
+    font-size: 0.88em;
+  }
+  ul { padding-left: 1.3rem; }
+  li { margin-bottom: 0.45rem; }
+  .pill {
+    display: inline-block;
+    background: var(--slate-blue);
+    color: white;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    margin-right: 0.4rem;
+  }
+  .pill.mint { background: var(--mint); }
+  .pill.tomato { background: var(--tomato); }
+  .key-block { margin-top: 1.5rem; }
+</style>
+
+<div class="eyebrow">RIWI Internal Messenger — Documentación técnica</div>
+<h1>Modelo Entidad-Relación</h1>
+<p class="subtitle">Entidades, claves, cardinalidades y normalización de la base de datos <code>bd_andrea_lizcano_nakamoto</code>.</p>
+
+<div class="card diagram-wrap">
+<pre class="mermaid">
+erDiagram
+    RW_USERS ||--o{ RW_CHANNEL_MEMBERS : "pertenece a"
+    RW_CHANNELS ||--o{ RW_CHANNEL_MEMBERS : "tiene"
+    RW_USERS ||--o{ RW_MESSAGES : "autor de"
+    RW_CHANNELS ||--o{ RW_MESSAGES : "contiene"
+    RW_USERS ||--o{ RW_AI_USAGE : "consume"
+    RW_USERS ||--o{ RW_REFRESH_TOKENS : "tiene sesion"
+    RW_REFRESH_TOKENS ||--o| RW_REFRESH_TOKENS : "reemplazado por"
+    RW_CHANNELS ||--o{ RW_MESSAGE_READS : "se lee en"
+    RW_USERS ||--o{ RW_MESSAGE_READS : "lee"
+    RW_MESSAGES ||--o| RW_MESSAGE_READS : "ultimo leido"
+
+    RW_USERS {
+        uuid rw_user_id PK
+        varchar rw_email UK
+        varchar rw_password_hash
+        varchar rw_full_name
+        varchar rw_role "CHECK: ADMIN o MEMBER"
+        timestamptz rw_created_at
+    }
+
+    RW_CHANNELS {
+        uuid rw_channel_id PK
+        varchar rw_name UK
+        boolean rw_is_private
+        timestamptz rw_archived_at "NULL = activo"
+        timestamptz rw_created_at
+    }
+
+    RW_CHANNEL_MEMBERS {
+        uuid rw_channel_id PK_FK
+        uuid rw_user_id PK_FK
+        boolean rw_muted
+        timestamptz rw_joined_at
+    }
+
+    RW_MESSAGES {
+        uuid rw_message_id PK
+        uuid rw_channel_id FK
+        uuid rw_user_id FK
+        text rw_content "CHECK: no vacio"
+        vector rw_embedding "pgvector 1536"
+        tsvector rw_search_vector "trigger"
+        timestamptz rw_created_at
+        timestamptz rw_deleted_at "soft delete"
+    }
+
+    RW_AI_USAGE {
+        uuid rw_usage_id PK
+        uuid rw_user_id FK
+        int rw_prompt_tokens
+        int rw_completion_tokens
+        timestamptz rw_created_at
+    }
+
+    RW_REFRESH_TOKENS {
+        uuid rw_token_id PK
+        uuid rw_user_id FK
+        varchar rw_token_hash UK
+        timestamptz rw_expires_at
+        timestamptz rw_revoked_at
+        uuid rw_replaced_by_token_id FK
+    }
+
+    RW_MESSAGE_READS {
+        uuid rw_channel_id PK_FK
+        uuid rw_user_id PK_FK
+        uuid rw_last_read_message_id FK
+        timestamptz rw_last_read_at
+    }
+</pre>
+</div>
+
+<h2>Cardinalidades</h2>
+<div class="card table-wrap">
+<table>
+  <tr><th>Relación</th><th>Cardinalidad</th><th>Justificación</th></tr>
+  <tr><td class="mono">rw_users — rw_channel_members — rw_channels</td><td>N:M</td><td>Un usuario pertenece a varios canales; un canal tiene varios miembros. Resuelta con tabla intermedia.</td></tr>
+  <tr><td class="mono">rw_channels → rw_messages</td><td>1:N</td><td>Un canal tiene muchos mensajes</td></tr>
+  <tr><td class="mono">rw_users → rw_messages</td><td>1:N</td><td>Un usuario escribe muchos mensajes</td></tr>
+  <tr><td class="mono">rw_users → rw_ai_usage</td><td>1:N</td><td>Cada consulta al copiloto genera un registro</td></tr>
+  <tr><td class="mono">rw_users → rw_refresh_tokens</td><td>1:N (1 activo)</td><td>Historial de rotación; índice único parcial garantiza un solo token activo</td></tr>
+  <tr><td class="mono">rw_refresh_tokens → rw_refresh_tokens</td><td>1:0..1</td><td>Auto-referencia: cadena de rotación</td></tr>
+  <tr><td class="mono">rw_users/rw_channels — rw_message_reads</td><td>N:M</td><td>Estado de lectura por usuario y canal</td></tr>
+</table>
+</div>
+
+<h2>¿Por qué UUID y no serial?</h2>
+<div class="card">
+<ul>
+  <li><strong>No predecibilidad:</strong> un ID secuencial permite enumerar recursos (IDOR) probando <code>id+1</code>; UUID no.</li>
+  <li><strong>Generación distribuida:</strong> no depende de una secuencia centralizada, útil si se escala a múltiples instancias.</li>
+  <li><strong>Sin penalidad real</strong> de rendimiento a este volumen de datos frente a enteros.</li>
+</ul>
+</div>
+
+<h2>Normalización</h2>
+<div class="card">
+<p><span class="pill">1FN</span> Cada columna almacena un valor atómico. La relación "un usuario en varios canales" no es una columna multivaluada en <code>rw_users</code>: es la tabla intermedia <code>rw_channel_members</code>.</p>
+<p><span class="pill mint">2FN</span> En las tablas con clave compuesta (<code>rw_channel_members</code>, <code>rw_message_reads</code>), todo atributo no clave depende de la combinación completa de la clave, no de una parte.</p>
+<p><span class="pill tomato">3FN</span> Ningún atributo no clave depende de otro atributo no clave. <code>rw_messages</code> no guarda <code>rw_channel_name</code> ni <code>rw_author_name</code> — eso se obtiene por <code>JOIN</code> (ver <code>rw_vw_user_conversations</code>).</p>
+</div>
+
+<h2>Reglas de negocio implícitas</h2>
+<div class="card">
+<ul>
+  <li>Un mensaje eliminado nunca se borra físicamente — soft delete vía <code>rw_deleted_at</code>.</li>
+  <li>Un canal con mensajes no puede eliminarse físicamente (FK <code>RESTRICT</code>) — solo archivarse.</li>
+  <li>Solo un refresh token puede estar activo por usuario a la vez.</li>
+  <li>Un usuario nuevo se une automáticamente a los canales públicos existentes.</li>
+  <li>Solo un ADMIN puede eliminar un canal o gestionar el perfil de otro usuario.</li>
+</ul>
+</div>
