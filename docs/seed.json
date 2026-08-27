@@ -1,0 +1,30 @@
+{
+  "users": [
+    {
+      "rw_user_id": "a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11",
+      "rw_email": "andrea@riwi.io",
+      "rw_password_hash": "$argon2id$v=19$m=65536,t=3,p=4$c29tZXNhbHQ$RkJ4Z0pEOWl6TzN6eFBDU0pGZzF4UT09",
+      "rw_full_name": "Andrea Lizcano",
+      "rw_role": "ADMIN"
+    },
+    {
+      "rw_user_id": "b0eebc99-9c0b-4ef8-bb6d-6bb9bd380a22",
+      "rw_email": "juan@riwi.io",
+      "rw_password_hash": "$argon2id$v=19$m=65536,t=3,p=4$c29tZXNhbHQ$RkJ4Z0pEOWl6TzN6eFBDU0pGZzF4UT09",
+      "rw_full_name": "Juan Perez",
+      "rw_role": "MEMBER"
+    }
+  ],
+  "channels": [
+    {
+      "rw_channel_id": "d0eebc99-9c0b-4ef8-bb6d-6bb9bd380a44",
+      "rw_name": "general",
+      "rw_is_private": false
+    },
+    {
+      "rw_channel_id": "e0eebc99-9c0b-4ef8-bb6d-6bb9bd380a55",
+      "rw_name": "proyecto-ai",
+      "rw_is_private": true
+    }
+  ]
+}
